@@ -145,3 +145,267 @@
         max-width: 100%;
     }
 }
+
+/* ===== Narrow viewport: embedded widget (~268px iframe) ===== */
+@media (max-width: 400px) {
+    .page-shell {
+        padding: 8px;
+        gap: 8px;
+        overflow-x: hidden;
+    }
+
+    body {
+        overflow: auto;
+    }
+
+    /* ---- buttons: keep tappable ---- */
+    .primary-button,
+    .ghost-button {
+        padding: 7px 12px;
+        font-size: var(--font-size-sm);
+        border-radius: 999px;
+    }
+
+    .ghost-button-compact {
+        padding: 5px 10px;
+        font-size: var(--font-size-xs);
+    }
+
+    .icon-button {
+        width: 34px;
+        height: 34px;
+    }
+
+    .icon-button svg {
+        width: 15px;
+        height: 15px;
+    }
+
+    .primary-button {
+        padding: 7px 14px;
+        font-size: var(--font-size-sm);
+    }
+
+    /* ---- panels ---- */
+    .chat-panel {
+        min-height: 360px;
+        border-radius: 16px;
+    }
+
+    .chat-main {
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .panel-section,
+    .composer {
+        padding: 14px;
+    }
+
+    .settings-summary,
+    .settings-panel-body,
+    .cron-summary,
+    .heartbeat-summary,
+    .cron-panel-body,
+    .heartbeat-panel-body {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .settings-summary {
+        padding: 10px 14px;
+    }
+
+    .settings-panel-body {
+        padding: 0 10px 10px;
+    }
+
+    .settings-panel[open] {
+        max-height: min(40vh, 320px);
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    /* ---- messages ---- */
+    .message {
+        max-width: 98%;
+        padding: 9px 11px;
+        border-radius: 14px;
+        font-size: var(--font-size-sm);
+        line-height: 1.4;
+    }
+
+    .messages-header {
+        padding: 8px 10px;
+    }
+
+    .messages-section {
+        padding-top: 6px;
+        padding-bottom: 4px;
+    }
+
+    .messages {
+        gap: 8px;
+        margin-top: 6px;
+    }
+
+    /* ---- composer ---- */
+    .composer {
+        margin: 0 8px 8px;
+        padding: 10px 12px;
+        gap: 6px;
+        border-radius: 14px;
+    }
+
+    .composer textarea {
+        min-height: 56px;
+        font-size: var(--font-size-sm);
+        padding: 7px 10px;
+    }
+
+    .composer-actions {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .composer-action-buttons {
+        gap: 6px;
+    }
+
+    .composer-label {
+        font-size: var(--font-size-sm);
+    }
+
+    /* ---- stage ---- */
+    .stage-panel {
+        min-height: 28vh;
+        border-radius: 16px;
+    }
+
+    .live2d-stage {
+        min-height: 160px;
+    }
+
+    .stage-header {
+        padding: 8px 10px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    .stage-actions {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    .stage-header-meta {
+        width: 100%;
+    }
+
+    .stage-hint {
+        display: none;
+    }
+
+    .stage-message {
+        font-size: var(--font-size-sm);
+    }
+
+    /* ---- drawer ---- */
+    .live2d-drawer {
+        top: 6px;
+        right: 6px;
+        bottom: 6px;
+        left: 6px;
+        width: auto;
+        border-radius: 14px;
+    }
+
+    .live2d-drawer-header,
+    .live2d-drawer-body {
+        padding: 10px 12px;
+    }
+
+    .live2d-drawer-tab {
+        padding: 7px 12px;
+        font-size: var(--font-size-sm);
+    }
+
+    .live2d-control-list {
+        grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+        gap: 6px;
+    }
+
+    /* ---- sidebars ---- */
+    .session-sidebar,
+    .role-sidebar {
+        width: calc(100% - 8px);
+        padding: 14px;
+        border-radius: 16px;
+    }
+
+    /* ---- field grids ---- */
+    .field-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .stage-background-transform-grid,
+    .stage-effects-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    /* ---- font scale ---- */
+    .eyebrow,
+    .section-title {
+        font-size: 0.75rem;
+    }
+
+    .muted-text {
+        font-size: var(--font-size-xs);
+    }
+
+    .status-badge {
+        font-size: var(--font-size-xs);
+        padding: 3px 7px;
+    }
+
+    .message-status {
+        font-size: var(--font-size-xs);
+        padding: 3px 7px;
+    }
+
+    .message-meta {
+        font-size: 0.75rem;
+    }
+
+    .field span {
+        font-size: var(--font-size-sm);
+    }
+
+    .toggle-item {
+        font-size: var(--font-size-sm);
+    }
+
+    /* ---- overflow containment ---- */
+    .chat-panel,
+    .chat-main,
+    .conversation-panel,
+    .settings-panel[open] {
+        overflow-x: hidden;
+    }
+
+    .session-card-main {
+        font-size: var(--font-size-sm);
+    }
+
+    .heartbeat-input {
+        font-size: var(--font-size-xs);
+    }
+
+    .cron-jobs {
+        font-size: var(--font-size-sm);
+    }
+}

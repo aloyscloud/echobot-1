@@ -269,514 +269,534 @@
                     </div>
                 </summary>
                 <div class="settings-panel-body">
-                    <div class="field-grid">
-                        <label class="field">
-                            <span>TTS 语音合成模型</span>
-                            <select id="tts-provider-select"></select>
-                        </label>
-                        <label class="field">
-                            <span>TTS 音色选择</span>
-                            <select id="voice-select"></select>
-                        </label>
-                        <label class="field">
-                            <span>ASR 语音识别模型</span>
-                            <select id="asr-provider-select"></select>
-                        </label>
-                        <label class="field field-span-full">
-                            <span>路由模式</span>
-                            <select id="route-mode-select">
-                                <option value="auto">自动决策</option>
-                                <option value="chat_only">纯聊天</option>
-                                <option value="force_agent">强制 Agent</option>
-                            </select>
-                        </label>
-                    </div>
-                    <details id="runtime-panel" class="stage-background-panel runtime-panel" open>
-                        <summary class="stage-background-header">
-                            <div class="stage-background-header-main">
-                                <p class="section-title">Runtime 配置</p>
-                            </div>
-                            <button
-                                id="runtime-reset-button"
-                                class="ghost-button ghost-button-compact"
-                                type="button"
-                            >
-                                恢复默认
-                            </button>
-                        </summary>
-                        <div class="stage-background-panel-body">
+                    <div class="settings-tabs">
+                        <input type="radio" name="settings-tab" id="settings-tab-chat" class="settings-tab-radio" checked>
+                        <input type="radio" name="settings-tab" id="settings-tab-stage" class="settings-tab-radio">
+                        <input type="radio" name="settings-tab" id="settings-tab-system" class="settings-tab-radio">
+
+                        <div class="settings-tab-labels">
+                            <label for="settings-tab-chat" class="settings-tab-label">对话</label>
+                            <label for="settings-tab-stage" class="settings-tab-label">舞台</label>
+                            <label for="settings-tab-system" class="settings-tab-label">系统</label>
+                        </div>
+
+                        <div class="settings-tab-content" id="settings-tab-content-chat">
                             <div class="field-grid">
+                                <label class="field">
+                                    <span>TTS 语音合成模型</span>
+                                    <select id="tts-provider-select"></select>
+                                </label>
+                                <label class="field">
+                                    <span>TTS 音色选择</span>
+                                    <select id="voice-select"></select>
+                                </label>
+                                <label class="field">
+                                    <span>ASR 语音识别模型</span>
+                                    <select id="asr-provider-select"></select>
+                                </label>
                                 <label class="field field-span-full">
-                                    <span>Shell 安全模式</span>
-                                    <select id="shell-safety-mode-select">
-                                        <option value="danger-full-access">danger-full-access</option>
-                                        <option value="workspace-write">workspace-write</option>
-                                        <option value="read-only">read-only</option>
+                                    <span>路由模式</span>
+                                    <select id="route-mode-select">
+                                        <option value="auto">自动决策</option>
+                                        <option value="chat_only">纯聊天</option>
+                                        <option value="force_agent">强制 Agent</option>
                                     </select>
                                 </label>
                             </div>
                             <div class="toggle-row">
                                 <label class="toggle-item">
-                                    <input id="delegated-ack-checkbox" type="checkbox" checked>
-                                    <span>后台任务开始时先发提示</span>
+                                    <input id="auto-tts-checkbox" type="checkbox" checked>
+                                    <span>开启语音播报</span>
                                 </label>
-                                <label class="toggle-item">
-                                    <input id="file-write-enabled-checkbox" type="checkbox" checked>
-                                    <span>允许 Agent 写入工作区文件</span>
-                                </label>
+                                <span id="tts-detail" class="muted-text">准备加载 TTS 配置…</span>
                             </div>
-                            <div class="toggle-row">
-                                <label class="toggle-item">
-                                    <input id="cron-mutation-enabled-checkbox" type="checkbox" checked>
-                                    <span>允许 Agent 修改 CRON 任务</span>
-                                </label>
-                                <label class="toggle-item">
-                                    <input id="web-private-network-enabled-checkbox" type="checkbox">
-                                    <span>允许 Agent 访问私有网络</span>
-                                </label>
+                            <div class="voice-input-row">
+                                <div class="voice-input-controls">
+                                    <label class="toggle-item">
+                                        <input id="always-listen-checkbox" type="checkbox">
+                                        <span>常开麦克风</span>
+                                    </label>
+                                </div>
+                                <span id="asr-detail" class="muted-text">正在准备语音识别…</span>
                             </div>
                         </div>
-                    </details>
-                    <details id="live2d-panel" class="stage-background-panel" open>
-                        <summary class="stage-background-header">
-                            <div class="stage-background-header-main">
-                                <p class="section-title">Live2D 模型</p>
-                            </div>
-                        </summary>
-                        <div class="stage-background-panel-body">
-                            <div class="field-grid">
-                                <label class="field field-span-full">
-                                    <span>Live2D 模型</span>
-                                    <select id="model-select"></select>
-                                </label>
-                            </div>
-                            <div class="stage-background-actions">
-                                <button
-                                    id="live2d-upload-button"
-                                    class="ghost-button ghost-button-compact"
-                                    type="button"
-                                >
-                                    上传 Live2D 文件夹
-                                </button>
-                                <input
-                                    id="live2d-upload-input"
-                                    type="file"
-                                    webkitdirectory
-                                    directory
-                                    multiple
-                                    hidden
-                                >
-                            </div>
-                        </div>
-                    </details>
-                    <details id="stage-background-panel" class="stage-background-panel" open>
-                        <summary class="stage-background-header">
-                            <div class="stage-background-header-main">
-                                <p class="section-title">舞台背景</p>
-                            </div>
-                        </summary>
-                        <div class="stage-background-panel-body">
-                            <div class="field-grid">
-                                <label class="field field-span-full">
-                                    <span>舞台背景</span>
-                                    <select id="stage-background-select"></select>
-                                </label>
-                            </div>
-                            <div class="stage-background-actions">
-                                <button
-                                    id="stage-background-upload-button"
-                                    class="ghost-button ghost-button-compact"
-                                    type="button"
-                                >
-                                    上传背景
-                                </button>
-                                <button
-                                    id="stage-background-reset-button"
-                                    class="ghost-button ghost-button-compact"
-                                    type="button"
-                                >
-                                    恢复默认
-                                </button>
-                                <input
-                                    id="stage-background-upload-input"
-                                    type="file"
-                                    accept="image/png,image/jpeg,image/webp,image/gif,image/avif"
-                                    hidden
-                                >
-                            </div>
-                            <div class="stage-background-transform-panel">
-                                <div class="stage-background-transform-header">
-                                    <p class="section-title">背景调整</p>
+
+                        <div class="settings-tab-content" id="settings-tab-content-stage">
+                            <details id="live2d-panel" class="stage-background-panel" open>
+                                <summary class="stage-background-header">
+                                    <div class="stage-background-header-main">
+                                        <p class="section-title">Live2D 模型</p>
+                                    </div>
+                                </summary>
+                                <div class="stage-background-panel-body">
+                                    <div class="field-grid">
+                                        <label class="field field-span-full">
+                                            <span>Live2D 模型</span>
+                                            <select id="model-select"></select>
+                                        </label>
+                                    </div>
+                                    <div class="stage-background-actions">
+                                        <button
+                                            id="live2d-upload-button"
+                                            class="ghost-button ghost-button-compact"
+                                            type="button"
+                                        >
+                                            上传 Live2D 文件夹
+                                        </button>
+                                        <input
+                                            id="live2d-upload-input"
+                                            type="file"
+                                            webkitdirectory
+                                            directory
+                                            multiple
+                                            hidden
+                                        >
+                                    </div>
+                                </div>
+                            </details>
+                            <details id="stage-background-panel" class="stage-background-panel" open>
+                                <summary class="stage-background-header">
+                                    <div class="stage-background-header-main">
+                                        <p class="section-title">舞台背景</p>
+                                    </div>
+                                </summary>
+                                <div class="stage-background-panel-body">
+                                    <div class="field-grid">
+                                        <label class="field field-span-full">
+                                            <span>舞台背景</span>
+                                            <select id="stage-background-select"></select>
+                                        </label>
+                                    </div>
+                                    <div class="stage-background-actions">
+                                        <button
+                                            id="stage-background-upload-button"
+                                            class="ghost-button ghost-button-compact"
+                                            type="button"
+                                        >
+                                            上传背景
+                                        </button>
+                                        <button
+                                            id="stage-background-reset-button"
+                                            class="ghost-button ghost-button-compact"
+                                            type="button"
+                                        >
+                                            恢复默认
+                                        </button>
+                                        <input
+                                            id="stage-background-upload-input"
+                                            type="file"
+                                            accept="image/png,image/jpeg,image/webp,image/gif,image/avif"
+                                            hidden
+                                        >
+                                    </div>
+                                    <div class="stage-background-transform-panel">
+                                        <div class="stage-background-transform-header">
+                                            <p class="section-title">背景调整</p>
+                                            <button
+                                                id="stage-background-transform-reset-button"
+                                                class="ghost-button ghost-button-compact"
+                                                type="button"
+                                            >
+                                                重置取景
+                                            </button>
+                                        </div>
+                                        <div class="stage-background-transform-grid">
+                                            <label class="field">
+                                                <span class="field-label-with-value">
+                                                    <span>水平位置</span>
+                                                    <output id="stage-background-position-x-value" for="stage-background-position-x-input">50%</output>
+                                                </span>
+                                                <input
+                                                    id="stage-background-position-x-input"
+                                                    type="range"
+                                                    min="0"
+                                                    max="100"
+                                                    step="1"
+                                                    value="50"
+                                                >
+                                            </label>
+                                            <label class="field">
+                                                <span class="field-label-with-value">
+                                                    <span>垂直位置</span>
+                                                    <output id="stage-background-position-y-value" for="stage-background-position-y-input">50%</output>
+                                                </span>
+                                                <input
+                                                    id="stage-background-position-y-input"
+                                                    type="range"
+                                                    min="0"
+                                                    max="100"
+                                                    step="1"
+                                                    value="50"
+                                                >
+                                            </label>
+                                            <label class="field">
+                                                <span class="field-label-with-value">
+                                                    <span>缩放</span>
+                                                    <output id="stage-background-scale-value" for="stage-background-scale-input">100%</output>
+                                                </span>
+                                                <input
+                                                    id="stage-background-scale-input"
+                                                    type="range"
+                                                    min="60"
+                                                    max="200"
+                                                    step="1"
+                                                    value="100"
+                                                >
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </details>
+                            <details id="stage-effects-panel" class="stage-effects-panel" open>
+                                <summary class="stage-effects-header">
+                                    <p class="section-title">光影效果</p>
                                     <button
-                                        id="stage-background-transform-reset-button"
+                                        id="stage-effects-reset-button"
                                         class="ghost-button ghost-button-compact"
                                         type="button"
                                     >
-                                        重置取景
+                                        重置参数
                                     </button>
+                                </summary>
+                                <div class="stage-effects-panel-body">
+                                    <div class="toggle-row">
+                                        <label class="toggle-item">
+                                            <input id="stage-effects-enabled-checkbox" type="checkbox" checked>
+                                            <span>全局开启</span>
+                                        </label>
+                                        <label class="toggle-item">
+                                            <input id="stage-effects-background-blur-checkbox" type="checkbox" checked>
+                                            <span>背景模糊</span>
+                                        </label>
+                                        <label class="toggle-item">
+                                            <input id="stage-effects-light-enabled-checkbox" type="checkbox" checked>
+                                            <span>光位效果</span>
+                                        </label>
+                                    </div>
+                                    <div class="toggle-row">
+                                        <label class="toggle-item">
+                                            <input id="stage-effects-light-float-checkbox" type="checkbox" checked>
+                                            <span>光位漂移</span>
+                                        </label>
+                                        <label class="toggle-item">
+                                            <input id="stage-effects-particles-enabled-checkbox" type="checkbox" checked>
+                                            <span>&#31354;&#27668;&#31890;&#23376;</span>
+                                        </label>
+                                    </div>
+                                    <div class="stage-effects-grid">
+                                        <label class="field">
+                                            <span class="field-label-with-value">
+                                                <span>背景模糊</span>
+                                                <output id="stage-effects-background-blur-value" for="stage-effects-background-blur-input">16</output>
+                                            </span>
+                                            <input
+                                                id="stage-effects-background-blur-input"
+                                                type="range"
+                                                min="0"
+                                                max="16"
+                                                step="0.5"
+                                                value="16"
+                                            >
+                                        </label>
+                                        <label class="field">
+                                            <span class="field-label-with-value">
+                                                <span>光位 X</span>
+                                                <output id="stage-effects-light-x-value" for="stage-effects-light-x-input">0%</output>
+                                            </span>
+                                            <input
+                                                id="stage-effects-light-x-input"
+                                                type="range"
+                                                min="0"
+                                                max="100"
+                                                step="1"
+                                                value="0"
+                                            >
+                                        </label>
+                                        <label class="field">
+                                            <span class="field-label-with-value">
+                                                <span>光位 Y</span>
+                                                <output id="stage-effects-light-y-value" for="stage-effects-light-y-input">0%</output>
+                                            </span>
+                                            <input
+                                                id="stage-effects-light-y-input"
+                                                type="range"
+                                                min="0"
+                                                max="100"
+                                                step="1"
+                                                value="0"
+                                            >
+                                        </label>
+                                        <label class="field">
+                                            <span class="field-label-with-value">
+                                                <span>光晕强度</span>
+                                                <output id="stage-effects-glow-value" for="stage-effects-glow-input">25%</output>
+                                            </span>
+                                            <input
+                                                id="stage-effects-glow-input"
+                                                type="range"
+                                                min="0"
+                                                max="160"
+                                                step="1"
+                                                value="25"
+                                            >
+                                        </label>
+                                        <label class="field">
+                                            <span class="field-label-with-value">
+                                                <span>暗角强度</span>
+                                                <output id="stage-effects-vignette-value" for="stage-effects-vignette-input">23%</output>
+                                            </span>
+                                            <input
+                                                id="stage-effects-vignette-input"
+                                                type="range"
+                                                min="0"
+                                                max="60"
+                                                step="1"
+                                                value="23"
+                                            >
+                                        </label>
+                                        <label class="field">
+                                            <span class="field-label-with-value">
+                                                <span>&#39063;&#31890;&#24378;&#24230;</span>
+                                                <output id="stage-effects-grain-value" for="stage-effects-grain-input">16%</output>
+                                            </span>
+                                            <input
+                                                id="stage-effects-grain-input"
+                                                type="range"
+                                                min="0"
+                                                max="40"
+                                                step="1"
+                                                value="16"
+                                            >
+                                        </label>
+                                        <label class="field">
+                                            <span class="field-label-with-value">
+                                                <span>&#31890;&#23376;&#23494;&#24230;</span>
+                                                <output id="stage-effects-particle-density-value" for="stage-effects-particle-density-input">30%</output>
+                                            </span>
+                                            <input
+                                                id="stage-effects-particle-density-input"
+                                                type="range"
+                                                min="0"
+                                                max="100"
+                                                step="1"
+                                                value="30"
+                                            >
+                                        </label>
+                                        <label class="field">
+                                            <span class="field-label-with-value">
+                                                <span>&#31890;&#23376;&#36879;&#26126;&#24230;</span>
+                                                <output id="stage-effects-particle-opacity-value" for="stage-effects-particle-opacity-input">45%</output>
+                                            </span>
+                                            <input
+                                                id="stage-effects-particle-opacity-input"
+                                                type="range"
+                                                min="0"
+                                                max="160"
+                                                step="1"
+                                                value="45"
+                                            >
+                                        </label>
+                                        <label class="field">
+                                            <span class="field-label-with-value">
+                                                <span>&#31890;&#23376;&#23610;&#23544;</span>
+                                                <output id="stage-effects-particle-size-value" for="stage-effects-particle-size-input">150%</output>
+                                            </span>
+                                            <input
+                                                id="stage-effects-particle-size-input"
+                                                type="range"
+                                                min="40"
+                                                max="240"
+                                                step="1"
+                                                value="150"
+                                            >
+                                        </label>
+                                        <label class="field">
+                                            <span class="field-label-with-value">
+                                                <span>&#31890;&#23376;&#36895;&#24230;</span>
+                                                <output id="stage-effects-particle-speed-value" for="stage-effects-particle-speed-input">80%</output>
+                                            </span>
+                                            <input
+                                                id="stage-effects-particle-speed-input"
+                                                type="range"
+                                                min="0"
+                                                max="260"
+                                                step="1"
+                                                value="80"
+                                            >
+                                        </label>
+                                        <label class="field">
+                                            <span class="field-label-with-value">
+                                                <span>&#33394;&#35843;</span>
+                                                <output id="stage-effects-hue-value" for="stage-effects-hue-input">0&deg;</output>
+                                            </span>
+                                            <input
+                                                id="stage-effects-hue-input"
+                                                type="range"
+                                                min="-180"
+                                                max="180"
+                                                step="1"
+                                                value="0"
+                                            >
+                                        </label>
+                                        <label class="field">
+                                            <span class="field-label-with-value">
+                                                <span>&#39281;&#21644;&#24230;</span>
+                                                <output id="stage-effects-saturation-value" for="stage-effects-saturation-input">100%</output>
+                                            </span>
+                                            <input
+                                                id="stage-effects-saturation-input"
+                                                type="range"
+                                                min="0"
+                                                max="200"
+                                                step="1"
+                                                value="100"
+                                            >
+                                        </label>
+                                        <label class="field">
+                                            <span class="field-label-with-value">
+                                                <span>&#23545;&#27604;&#24230;</span>
+                                                <output id="stage-effects-contrast-value" for="stage-effects-contrast-input">100%</output>
+                                            </span>
+                                            <input
+                                                id="stage-effects-contrast-input"
+                                                type="range"
+                                                min="0"
+                                                max="200"
+                                                step="1"
+                                                value="100"
+                                            >
+                                        </label>
+                                    </div>
                                 </div>
-                                <div class="stage-background-transform-grid">
-                                    <label class="field">
-                                        <span class="field-label-with-value">
-                                            <span>水平位置</span>
-                                            <output id="stage-background-position-x-value" for="stage-background-position-x-input">50%</output>
-                                        </span>
-                                        <input
-                                            id="stage-background-position-x-input"
-                                            type="range"
-                                            min="0"
-                                            max="100"
-                                            step="1"
-                                            value="50"
-                                        >
-                                    </label>
-                                    <label class="field">
-                                        <span class="field-label-with-value">
-                                            <span>垂直位置</span>
-                                            <output id="stage-background-position-y-value" for="stage-background-position-y-input">50%</output>
-                                        </span>
-                                        <input
-                                            id="stage-background-position-y-input"
-                                            type="range"
-                                            min="0"
-                                            max="100"
-                                            step="1"
-                                            value="50"
-                                        >
-                                    </label>
-                                    <label class="field">
-                                        <span class="field-label-with-value">
-                                            <span>缩放</span>
-                                            <output id="stage-background-scale-value" for="stage-background-scale-input">100%</output>
-                                        </span>
-                                        <input
-                                            id="stage-background-scale-input"
-                                            type="range"
-                                            min="60"
-                                            max="200"
-                                            step="1"
-                                            value="100"
-                                        >
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
-                    </details>
-                    <details id="stage-effects-panel" class="stage-effects-panel" open>
-                        <summary class="stage-effects-header">
-                            <p class="section-title">光影效果</p>
-                            <button
-                                id="stage-effects-reset-button"
-                                class="ghost-button ghost-button-compact"
-                                type="button"
-                            >
-                                重置参数
-                            </button>
-                        </summary>
-                        <div class="stage-effects-panel-body">
+                            </details>
                             <div class="toggle-row">
                                 <label class="toggle-item">
-                                    <input id="stage-effects-enabled-checkbox" type="checkbox" checked>
-                                    <span>全局开启</span>
-                                </label>
-                                <label class="toggle-item">
-                                    <input id="stage-effects-background-blur-checkbox" type="checkbox" checked>
-                                    <span>背景模糊</span>
-                                </label>
-                                <label class="toggle-item">
-                                    <input id="stage-effects-light-enabled-checkbox" type="checkbox" checked>
-                                    <span>光位效果</span>
-                                </label>
-                            </div>
-                            <div class="toggle-row">
-                                <label class="toggle-item">
-                                    <input id="stage-effects-light-float-checkbox" type="checkbox" checked>
-                                    <span>光位漂移</span>
-                                </label>
-                                <label class="toggle-item">
-                                    <input id="stage-effects-particles-enabled-checkbox" type="checkbox" checked>
-                                    <span>&#31354;&#27668;&#31890;&#23376;</span>
-                                </label>
-                            </div>
-                            <div class="stage-effects-grid">
-                                <label class="field">
-                                    <span class="field-label-with-value">
-                                        <span>背景模糊</span>
-                                        <output id="stage-effects-background-blur-value" for="stage-effects-background-blur-input">16</output>
-                                    </span>
-                                    <input
-                                        id="stage-effects-background-blur-input"
-                                        type="range"
-                                        min="0"
-                                        max="16"
-                                        step="0.5"
-                                        value="16"
-                                    >
-                                </label>
-                                <label class="field">
-                                    <span class="field-label-with-value">
-                                        <span>光位 X</span>
-                                        <output id="stage-effects-light-x-value" for="stage-effects-light-x-input">0%</output>
-                                    </span>
-                                    <input
-                                        id="stage-effects-light-x-input"
-                                        type="range"
-                                        min="0"
-                                        max="100"
-                                        step="1"
-                                        value="0"
-                                    >
-                                </label>
-                                <label class="field">
-                                    <span class="field-label-with-value">
-                                        <span>光位 Y</span>
-                                        <output id="stage-effects-light-y-value" for="stage-effects-light-y-input">0%</output>
-                                    </span>
-                                    <input
-                                        id="stage-effects-light-y-input"
-                                        type="range"
-                                        min="0"
-                                        max="100"
-                                        step="1"
-                                        value="0"
-                                    >
-                                </label>
-                                <label class="field">
-                                    <span class="field-label-with-value">
-                                        <span>光晕强度</span>
-                                        <output id="stage-effects-glow-value" for="stage-effects-glow-input">25%</output>
-                                    </span>
-                                    <input
-                                        id="stage-effects-glow-input"
-                                        type="range"
-                                        min="0"
-                                        max="160"
-                                        step="1"
-                                        value="25"
-                                    >
-                                </label>
-                                <label class="field">
-                                    <span class="field-label-with-value">
-                                        <span>暗角强度</span>
-                                        <output id="stage-effects-vignette-value" for="stage-effects-vignette-input">23%</output>
-                                    </span>
-                                    <input
-                                        id="stage-effects-vignette-input"
-                                        type="range"
-                                        min="0"
-                                        max="60"
-                                        step="1"
-                                        value="23"
-                                    >
-                                </label>
-                                <label class="field">
-                                    <span class="field-label-with-value">
-                                        <span>&#39063;&#31890;&#24378;&#24230;</span>
-                                        <output id="stage-effects-grain-value" for="stage-effects-grain-input">16%</output>
-                                    </span>
-                                    <input
-                                        id="stage-effects-grain-input"
-                                        type="range"
-                                        min="0"
-                                        max="40"
-                                        step="1"
-                                        value="16"
-                                    >
-                                </label>
-                                <label class="field">
-                                    <span class="field-label-with-value">
-                                        <span>&#31890;&#23376;&#23494;&#24230;</span>
-                                        <output id="stage-effects-particle-density-value" for="stage-effects-particle-density-input">30%</output>
-                                    </span>
-                                    <input
-                                        id="stage-effects-particle-density-input"
-                                        type="range"
-                                        min="0"
-                                        max="100"
-                                        step="1"
-                                        value="30"
-                                    >
-                                </label>
-                                <label class="field">
-                                    <span class="field-label-with-value">
-                                        <span>&#31890;&#23376;&#36879;&#26126;&#24230;</span>
-                                        <output id="stage-effects-particle-opacity-value" for="stage-effects-particle-opacity-input">45%</output>
-                                    </span>
-                                    <input
-                                        id="stage-effects-particle-opacity-input"
-                                        type="range"
-                                        min="0"
-                                        max="160"
-                                        step="1"
-                                        value="45"
-                                    >
-                                </label>
-                                <label class="field">
-                                    <span class="field-label-with-value">
-                                        <span>&#31890;&#23376;&#23610;&#23544;</span>
-                                        <output id="stage-effects-particle-size-value" for="stage-effects-particle-size-input">150%</output>
-                                    </span>
-                                    <input
-                                        id="stage-effects-particle-size-input"
-                                        type="range"
-                                        min="40"
-                                        max="240"
-                                        step="1"
-                                        value="150"
-                                    >
-                                </label>
-                                <label class="field">
-                                    <span class="field-label-with-value">
-                                        <span>&#31890;&#23376;&#36895;&#24230;</span>
-                                        <output id="stage-effects-particle-speed-value" for="stage-effects-particle-speed-input">80%</output>
-                                    </span>
-                                    <input
-                                        id="stage-effects-particle-speed-input"
-                                        type="range"
-                                        min="0"
-                                        max="260"
-                                        step="1"
-                                        value="80"
-                                    >
-                                </label>
-                                <label class="field">
-                                    <span class="field-label-with-value">
-                                        <span>&#33394;&#35843;</span>
-                                        <output id="stage-effects-hue-value" for="stage-effects-hue-input">0&deg;</output>
-                                    </span>
-                                    <input
-                                        id="stage-effects-hue-input"
-                                        type="range"
-                                        min="-180"
-                                        max="180"
-                                        step="1"
-                                        value="0"
-                                    >
-                                </label>
-                                <label class="field">
-                                    <span class="field-label-with-value">
-                                        <span>&#39281;&#21644;&#24230;</span>
-                                        <output id="stage-effects-saturation-value" for="stage-effects-saturation-input">100%</output>
-                                    </span>
-                                    <input
-                                        id="stage-effects-saturation-input"
-                                        type="range"
-                                        min="0"
-                                        max="200"
-                                        step="1"
-                                        value="100"
-                                    >
-                                </label>
-                                <label class="field">
-                                    <span class="field-label-with-value">
-                                        <span>&#23545;&#27604;&#24230;</span>
-                                        <output id="stage-effects-contrast-value" for="stage-effects-contrast-input">100%</output>
-                                    </span>
-                                    <input
-                                        id="stage-effects-contrast-input"
-                                        type="range"
-                                        min="0"
-                                        max="200"
-                                        step="1"
-                                        value="100"
-                                    >
+                                    <input id="live2d-mouse-follow-checkbox" type="checkbox" checked>
+                                    <span>Live 2D 眼神跟随</span>
                                 </label>
                             </div>
                         </div>
-                    </details>
-                    <div class="toggle-row">
-                        <label class="toggle-item">
-                            <input id="live2d-mouse-follow-checkbox" type="checkbox" checked>
-                            <span>Live 2D 眼神跟随</span>
-                        </label>
-                    </div>
-                    <div class="toggle-row">
-                        <label class="toggle-item">
-                            <input id="auto-tts-checkbox" type="checkbox" checked>
-                            <span>开启语音播报</span>
-                        </label>
-                        <span id="tts-detail" class="muted-text">准备加载 TTS 配置…</span>
-                    </div>
-                    <div class="voice-input-row">
-                        <div class="voice-input-controls">
-                            <label class="toggle-item">
-                                <input id="always-listen-checkbox" type="checkbox">
-                                <span>常开麦克风</span>
-                            </label>
-                        </div>
-                        <span id="asr-detail" class="muted-text">正在准备语音识别…</span>
-                    </div>
 
-                    <details id="cron-panel" class="cron-panel">
-                        <summary class="cron-summary">
-                            <div class="cron-summary-main">
-                                <p class="section-title">CRON 定时任务</p>
-                                <span id="cron-summary-text" class="muted-text">已隐藏</span>
-                            </div>
-                            <span class="cron-summary-icon" aria-hidden="true"></span>
-                        </summary>
-                        <div class="cron-panel-body">
-                            <div class="cron-toolbar">
-                                <span id="cron-status" class="muted-text">展开后加载 CRON 定时任务</span>
-                                <button
-                                    id="cron-refresh-button"
-                                    class="ghost-button ghost-button-compact"
-                                    type="button"
-                                >
-                                    刷新
-                                </button>
-                            </div>
-                            <div id="cron-jobs" class="cron-jobs">
-                                <p class="cron-empty">当前没有 CRON 定时任务。</p>
-                            </div>
-                        </div>
-                    </details>
-
-                    <details id="heartbeat-panel" class="heartbeat-panel">
-                        <summary class="heartbeat-summary">
-                            <div class="heartbeat-summary-main">
-                                <p class="section-title">HEARTBEAT 周期任务</p>
-                                <span id="heartbeat-summary-text" class="muted-text">已隐藏</span>
-                            </div>
-                            <span class="heartbeat-summary-icon" aria-hidden="true"></span>
-                        </summary>
-                        <div class="heartbeat-panel-body">
-                            <div class="heartbeat-toolbar">
-                                <div class="heartbeat-toolbar-text">
-                                    <span id="heartbeat-status" class="muted-text">展开后加载 HEARTBEAT 周期任务</span>
-                                    <p id="heartbeat-meta" class="muted-text heartbeat-meta">
-                                        间隔会在加载后显示
-                                    </p>
-                                </div>
-                                <div class="heartbeat-toolbar-actions">
+                        <div class="settings-tab-content" id="settings-tab-content-system">
+                            <details id="runtime-panel" class="stage-background-panel runtime-panel" open>
+                                <summary class="stage-background-header">
+                                    <div class="stage-background-header-main">
+                                        <p class="section-title">Runtime 配置</p>
+                                    </div>
                                     <button
-                                        id="heartbeat-refresh-button"
+                                        id="runtime-reset-button"
                                         class="ghost-button ghost-button-compact"
                                         type="button"
                                     >
-                                        刷新
+                                        恢复默认
                                     </button>
-                                    <button
-                                        id="heartbeat-save-button"
-                                        class="primary-button"
-                                        type="button"
-                                        disabled
-                                    >
-                                        保存
-                                    </button>
+                                </summary>
+                                <div class="stage-background-panel-body">
+                                    <div class="field-grid">
+                                        <label class="field field-span-full">
+                                            <span>Shell 安全模式</span>
+                                            <select id="shell-safety-mode-select">
+                                                <option value="danger-full-access">danger-full-access</option>
+                                                <option value="workspace-write">workspace-write</option>
+                                                <option value="read-only">read-only</option>
+                                            </select>
+                                        </label>
+                                    </div>
+                                    <div class="toggle-row">
+                                        <label class="toggle-item">
+                                            <input id="delegated-ack-checkbox" type="checkbox" checked>
+                                            <span>后台任务开始时先发提示</span>
+                                        </label>
+                                        <label class="toggle-item">
+                                            <input id="file-write-enabled-checkbox" type="checkbox" checked>
+                                            <span>允许 Agent 写入工作区文件</span>
+                                        </label>
+                                    </div>
+                                    <div class="toggle-row">
+                                        <label class="toggle-item">
+                                            <input id="cron-mutation-enabled-checkbox" type="checkbox" checked>
+                                            <span>允许 Agent 修改 CRON 任务</span>
+                                        </label>
+                                        <label class="toggle-item">
+                                            <input id="web-private-network-enabled-checkbox" type="checkbox">
+                                            <span>允许 Agent 访问私有网络</span>
+                                        </label>
+                                    </div>
                                 </div>
-                            </div>
-                            <label class="field heartbeat-field">
-                                <span>HEARTBEAT.md</span>
-                                <textarea
-                                    id="heartbeat-input"
-                                    class="heartbeat-input"
-                                    rows="10"
-                                    placeholder="在这里维护宽松的周期任务，例如定期检查待办、复查长期事项等。"
-                                ></textarea>
-                            </label>
+                            </details>
+
+                            <details id="cron-panel" class="cron-panel">
+                                <summary class="cron-summary">
+                                    <div class="cron-summary-main">
+                                        <p class="section-title">CRON 定时任务</p>
+                                        <span id="cron-summary-text" class="muted-text">已隐藏</span>
+                                    </div>
+                                    <span class="cron-summary-icon" aria-hidden="true"></span>
+                                </summary>
+                                <div class="cron-panel-body">
+                                    <div class="cron-toolbar">
+                                        <span id="cron-status" class="muted-text">展开后加载 CRON 定时任务</span>
+                                        <button
+                                            id="cron-refresh-button"
+                                            class="ghost-button ghost-button-compact"
+                                            type="button"
+                                        >
+                                            刷新
+                                        </button>
+                                    </div>
+                                    <div id="cron-jobs" class="cron-jobs">
+                                        <p class="cron-empty">当前没有 CRON 定时任务。</p>
+                                    </div>
+                                </div>
+                            </details>
+
+                            <details id="heartbeat-panel" class="heartbeat-panel">
+                                <summary class="heartbeat-summary">
+                                    <div class="heartbeat-summary-main">
+                                        <p class="section-title">HEARTBEAT 周期任务</p>
+                                        <span id="heartbeat-summary-text" class="muted-text">已隐藏</span>
+                                    </div>
+                                    <span class="heartbeat-summary-icon" aria-hidden="true"></span>
+                                </summary>
+                                <div class="heartbeat-panel-body">
+                                    <div class="heartbeat-toolbar">
+                                        <div class="heartbeat-toolbar-text">
+                                            <span id="heartbeat-status" class="muted-text">展开后加载 HEARTBEAT 周期任务</span>
+                                            <p id="heartbeat-meta" class="muted-text heartbeat-meta">
+                                                间隔会在加载后显示
+                                            </p>
+                                        </div>
+                                        <div class="heartbeat-toolbar-actions">
+                                            <button
+                                                id="heartbeat-refresh-button"
+                                                class="ghost-button ghost-button-compact"
+                                                type="button"
+                                            >
+                                                刷新
+                                            </button>
+                                            <button
+                                                id="heartbeat-save-button"
+                                                class="primary-button"
+                                                type="button"
+                                                disabled
+                                            >
+                                                保存
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <label class="field heartbeat-field">
+                                        <span>HEARTBEAT.md</span>
+                                        <textarea
+                                            id="heartbeat-input"
+                                            class="heartbeat-input"
+                                            rows="10"
+                                            placeholder="在这里维护宽松的周期任务，例如定期检查待办、复查长期事项等。"
+                                        ></textarea>
+                                    </label>
+                                </div>
+                            </details>
                         </div>
-                    </details>
+                    </div>
                 </div>
             </details>
 
@@ -924,6 +944,29 @@
         </div>
     </dialog>
 
+    <script>
+        (function () {
+            var html = document.documentElement;
+            function applyTheme(t) {
+                html.classList.remove("dark", "light");
+                if (t === "dark" || t === "light") html.classList.add(t);
+                else if (window.matchMedia("(prefers-color-scheme: dark)").matches) html.classList.add("dark");
+            }
+            // 1. URL 参数 ?theme=dark|light
+            var m = location.search.match(/theme=(dark|light)/);
+            if (m) { applyTheme(m[1]); }
+            // 2. postMessage from parent (blog)
+            window.addEventListener("message", function (e) {
+                if (e.data && e.data.type === "set-theme") applyTheme(e.data.theme);
+            });
+            // 3. OS preference change (for standalone use)
+            window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function () {
+                if (!html.classList.contains("dark") && !html.classList.contains("light")) applyTheme();
+            });
+            // 4. initial fallback
+            if (!html.classList.contains("dark") && !html.classList.contains("light")) applyTheme();
+        })();
+    </script>
     <script src="/web/assets/vendor/pixi.min.js"></script>
     <script src="/web/assets/vendor/live2dcubismcore.min.js"></script>
     <script src="/web/assets/vendor/cubism4.min.js"></script>
