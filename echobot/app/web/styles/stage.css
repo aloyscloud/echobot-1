@@ -341,3 +341,26 @@
         transform: translate(2px, -3px);
     }
 }
+
+/* ===== Dark mode ===== */
+:root.dark .live2d-stage:not(.has-custom-background) {
+    background:
+        radial-gradient(ellipse 65% 45% at 38% 28%, rgba(100, 75, 160, 0.32), transparent 48%),
+        radial-gradient(ellipse 48% 42% at 50% 36%, rgba(80, 60, 140, 0.22), transparent 52%),
+        radial-gradient(ellipse 42% 32% at 52% 42%, rgba(70, 80, 150, 0.14), transparent 54%),
+        linear-gradient(175deg, #1a1232 0%, #181034 28%, #150e2e 58%, #120c28 100%);
+}
+
+:root.dark .stage-message {
+    background: var(--surface-card);
+    border-color: var(--line);
+}
+
+:root.dark .live2d-drawer-tab {
+    background: var(--surface-input);
+}
+
+:root.dark .stage-hint span {
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.30);
+    color: rgba(180, 165, 210, 0.55);
+}

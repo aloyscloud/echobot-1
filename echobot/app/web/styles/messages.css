@@ -75,8 +75,8 @@
     content: "";
     width: 10px;
     height: 10px;
-    border-right: 1.5px solid rgba(0, 0, 0, 0.20);
-    border-bottom: 1.5px solid rgba(0, 0, 0, 0.20);
+    border-right: 1.5px solid var(--muted);
+    border-bottom: 1.5px solid var(--muted);
     transform: rotate(45deg);
     transition: transform 0.2s ease;
     margin-right: 4px;
@@ -251,10 +251,7 @@
     padding: 10px 12px;
     border: 0.5px solid var(--line);
     border-radius: var(--radius-sm);
-    background:
-        linear-gradient(180deg,
-            rgba(245, 236, 252, 0.72) 0%,
-            rgba(238, 226, 250, 0.56) 100%);
+    background: var(--surface-header);
     box-shadow: var(--shadow-soft);
 }
 

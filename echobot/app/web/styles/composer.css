@@ -267,7 +267,7 @@
 
 .ghost-button {
     border: 0.5px solid var(--line);
-    background: rgba(248, 240, 254, 0.72);
+    background: var(--surface-input);
     color: var(--text);
 }
 
